@@ -37,10 +37,13 @@ class TranslationOverlayView(ctx: Context) : View(ctx) {
     }
 
     private fun build(b: TBlock): Item {
-        val pad = 3f * density
+        // กรอบ OCR มักแคบกว่าตัวอักษรจริง (โดยเฉพาะด้านขวา) จึงขยายกล่องคลุมให้กว้างกว่ากรอบ
         val box = RectF(b.rect)
-        box.inset(-pad, -pad)
-        val textPad = 2f * density
+        box.left -= 4f * density
+        box.right += 14f * density
+        box.top -= 4f * density
+        box.bottom += 4f * density
+        val textPad = 4f * density
         val w = maxOf(10, (box.width() - 2 * textPad).toInt())
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
         paint.color = b.fg
